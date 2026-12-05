@@ -1,6 +1,6 @@
 ## Release History
 
-## [Unreleased]
+## [0.4.1b1] (2026-12-05)
 
 #### Features Added
 * **Memories are keyed by tenant and owner.** Every record lives in the partition `[tenant_id, user_id]`, where `user_id` is the owner of the memory, a user or an agent, and `thread_id` is a plain field. Everything one owner knows now sits in one partition. Pass `tenant_id` to the client (default `"default"`) to keep several apps or customers apart in the same containers; it separates data but is not an access-control boundary. `InProcessProcessor` and `AsyncInProcessProcessor` expose a read-only `tenant_id`, and a client raises `ConfigurationError` when its `processor` works in another tenant. The Function App follows the tenant of each record, and a failure for one thread or owner no longer stops the rest of its batch. See [PR:#53](https://github.com/AzureCosmosDB/AgentMemoryToolkit/pull/53)

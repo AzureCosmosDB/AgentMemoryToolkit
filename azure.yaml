@@ -2,7 +2,7 @@
 
 name: azure-cosmos-agent-memory
 metadata:
-  template: azure-cosmos-agent-memory@0.4.0b1
+  template: azure-cosmos-agent-memory@0.4.1b1
 
 infra:
   provider: bicep
